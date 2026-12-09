@@ -1,14 +1,13 @@
 # tm
 
 A tmux manager for people who keep a lot of sessions open, most of them
-running [Claude Code](https://claude.com/claude-code). Type `tm` (or press
-`prefix + t` inside tmux) to see every session, what is running in it, and
-what that costs. tm also snapshots the whole server every 15 minutes, and
-after a reboot it brings everything back: windows, splits, folders,
-scrollback, and each Claude conversation, resumed by its exact session id.
+running [Claude Code](https://claude.com/claude-code). `tm` (or `prefix + t`
+inside tmux) shows every session, what is running in it, and what that
+costs. tm also snapshots the whole server every 15 minutes, and after a
+reboot it brings everything back: windows, splits, folders, scrollback, and
+each Claude conversation, resumed by its exact session id.
 
-Linux only (it reads `/proc`). Written in Rust with ratatui. Built with a lot
-of help from Claude Code.
+Linux only (it reads `/proc`). Written in Rust with ratatui.
 
 ## The live view
 
@@ -58,7 +57,7 @@ minutes. A snapshot is written only when something changed, and the newest
 At boot, `tm restore --boot` (a systemd user unit, or an XDG autostart entry
 on systems without one) rebuilds the newest snapshot if tmux has no sessions
 yet. Commands are typed into each pane's login shell, so PATH is right and
-quitting a program leaves you at a prompt. Claude sessions start a couple of
+quitting a program leaves a prompt behind. Claude sessions start a couple of
 seconds apart. A session that is already running, or whose Claude
 conversation is already open anywhere, is skipped, so two processes never
 write to one transcript.
@@ -81,7 +80,7 @@ the transcript's title.
 ## Session names
 
 A session named with a bare number (`9`) is renamed `9-<claude title>`
-(`9-api-rate-limiter`) and follows the title as it changes. A name you choose
+(`9-api-rate-limiter`) and follows the title as it changes. A name set by hand
 is never touched. Because names start with the number, `tm 9` switches to it.
 Plain `tmux attach -t 9` still works too, except where one number is the start
 of another (`-t 1` when `10-...` exists); use `tm 1` or `-t 1-` there.
@@ -130,6 +129,7 @@ may (or may never) be started again.
 ## Tests
 
 ```sh
+tools/check.sh      # everything CI runs: fmt, clippy -D warnings, tests, release build, itest
 cargo test          # unit tests
 tools/itest.sh      # save, kill the server, restore, compare; on a private
                     # tmux server with a fake HOME and a fake claude
