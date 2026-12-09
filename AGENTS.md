@@ -2,7 +2,7 @@
 
 **Reread this file often and never drop a rule from it.** This repository is public: write everything (code,
 comments, docs, commits, issues, PRs) as neutral project text for any reader. No personal names, private hosts or
-IPs, tokens, local setup details, "you" addressed to a maintainer, or AI-use notes.
+IPs, tokens, local setup details, or "you" addressed to a maintainer.
 
 tm is a tmux manager: a live view of every session and snapshot/restore across reboots. See [README.md](README.md).
 

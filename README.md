@@ -7,7 +7,8 @@ costs. tm also snapshots the whole server every 15 minutes, and after a
 reboot it brings everything back: windows, splits, folders, scrollback, and
 each Claude conversation, resumed by its exact session id.
 
-Linux only (it reads `/proc`). Written in Rust with ratatui.
+Linux only (it reads `/proc`). Written in Rust with ratatui. Built with a lot
+of help from Claude Code.
 
 ## The live view
 
