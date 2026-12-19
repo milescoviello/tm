@@ -140,3 +140,5 @@ tools/shot.py       # render a pane to PNG, for checking the TUI
 ## License
 
 MIT
+
+More projects: [milescoviello.com](https://milescoviello.com)
